@@ -1,0 +1,11 @@
+# Office & misc files — not needed on the website
+*.csv
+*.pdf
+*.docx
+*.xlsx
+*.zip
+*.doc
+
+# OS files
+.DS_Store
+Thumbs.db

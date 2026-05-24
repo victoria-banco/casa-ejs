@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa EJS – Pronto Intervento 24/7 Roma · Idraulica · Riscaldamento · Elettricità</title>
+  <meta name="description" content="Guasto in casa? Tecnici certificati da te in meno di 120 minuti. Roma, Fregene, Fiumicino. Chiama o scrivi su WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:        #140e0c;
+      --ink-soft:   #231918;
+      --slate:      #7a6866;
+      --border:     #e6dbd9;
+      --bg:         #f8f2f1;
+      --white:      #ffffff;
+      --orange:     #9b0f0f;
+      --orange-h:   #7d0a0a;
+      --orange-glow:rgba(155,15,15,0.20);
+      --green:      #22c55e;
+      --green-h:    #16a34a;
+      --green-glow: rgba(34,197,94,0.20);
+      --r:          14px;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Inter', sans-serif; color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; }
+
+    /* ─── UTILITY ─────────────────────────────────────── */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .label {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--orange);
+      margin-bottom: 12px;
+    }
+    h2.title {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 900; line-height: 1.1; letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    h2.title.light { color: var(--white); }
+    .sub {
+      font-size: 1.05rem; color: var(--slate); line-height: 1.75;
+      max-width: 520px; margin-top: 14px;
+    }
+    .sub.light { color: rgba(255,255,255,0.6); }
+
+    /* ─── EMERGENCY STRIP ─────────────────────────────── */
+    .emergency-strip {
+      background: var(--orange);
+      padding: 10px 24px;
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; flex-wrap: wrap;
+      font-size: 0.82rem; font-weight: 700; color: var(--white);
+      letter-spacing: 0.02em; text-align: center;
+    }
+    .emergency-strip a {
+      color: var(--white); text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .blink { animation: blink 1.2s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(20,14,12,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 66px;
+    }
+    .nav-logo img { height: 34px; display: block; }
+    .nav-links {
+      display: flex; gap: 36px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 500;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none; letter-spacing: 0.02em;
+      transition: color 0.18s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-call {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--orange); color: var(--white);
+      padding: 10px 20px; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 700; text-decoration: none;
+      transition: background 0.18s, transform 0.12s;
+    }
+    .nav-call:hover { background: var(--orange-h); transform: translateY(-1px); }
+    .burger {
+      display: none; background: none; border: none; cursor: pointer;
+      flex-direction: column; gap: 5px; padding: 4px;
+    }
+    .burger span { display: block; width: 22px; height: 2px; background: var(--white); border-radius: 2px; }
+    .drawer {
+      display: none; flex-direction: column;
+      background: var(--ink); padding: 20px 24px 28px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .drawer.open { display: flex; }
+    .drawer a {
+      color: rgba(255,255,255,0.8); text-decoration: none;
+      font-size: 0.95rem; font-weight: 500;
+      padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .drawer a:last-child { border: none; }
+    .drawer .d-cta {
+      margin-top: 16px; text-align: center;
+      background: var(--orange); color: var(--white);
+      padding: 15px; border-radius: 10px; font-weight: 700;
+    }
+    .drawer .d-wa {
+      margin-top: 10px; text-align: center;
+      background: var(--green); color: var(--white);
+      padding: 15px; border-radius: 10px; font-weight: 700;
+    }
+
+    /* ─── HERO ────────────────────────────────────────── */
+    .hero {
+      position: relative; min-height: 92vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero-photo {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1920&q=90') center/cover no-repeat;
+    }
+    .hero-photo::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(20,14,12,0.92) 0%,
+        rgba(20,14,12,0.75) 55%,
+        rgba(20,14,12,0.3) 100%
+      );
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 680px; padding: 100px 0 80px;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(155,15,15,0.15);
+      border: 1px solid rgba(155,15,15,0.4);
+      color: #c41212; padding: 6px 16px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 28px;
+    }
+    .hero-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--orange); animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 900; line-height: 1.08;
+      letter-spacing: -0.03em; color: var(--white);
+      margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: normal; color: var(--orange); }
+    .hero-desc {
+      font-size: 1.1rem; color: rgba(255,255,255,0.65);
+      line-height: 1.75; max-width: 500px; margin-bottom: 40px;
+    }
+    .hero-desc strong { color: rgba(255,255,255,0.9); font-weight: 600; }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--orange); color: var(--white);
+      padding: 17px 32px; border-radius: 10px;
+      font-size: 1rem; font-weight: 800; text-decoration: none;
+      box-shadow: 0 4px 24px var(--orange-glow);
+      transition: background 0.18s, transform 0.14s, box-shadow 0.18s;
+    }
+    .btn-primary:hover { background: var(--orange-h); transform: translateY(-2px); box-shadow: 0 8px 36px rgba(155,15,15,0.4); }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--green); color: var(--white);
+      padding: 17px 32px; border-radius: 10px;
+      font-size: 1rem; font-weight: 800; text-decoration: none;
+      box-shadow: 0 4px 24px var(--green-glow);
+      transition: background 0.18s, transform 0.14s, box-shadow 0.18s;
+    }
+    .btn-wa:hover { background: var(--green-h); transform: translateY(-2px); box-shadow: 0 8px 36px rgba(34,197,94,0.35); }
+    .hero-proof {
+      display: flex; gap: 36px; margin-top: 56px; flex-wrap: wrap;
+    }
+    .proof-item { display: flex; flex-direction: column; gap: 3px; }
+    .proof-num { font-size: 1.9rem; font-weight: 900; color: var(--white); letter-spacing: -0.03em; line-height: 1; }
+    .proof-num span { color: var(--orange); }
+    .proof-label { font-size: 0.72rem; font-weight: 600; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.07em; }
+
+    /* ─── SOCIAL PROOF BAR ────────────────────────────── */
+    .proof-bar {
+      background: var(--ink);
+      padding: 0 24px;
+    }
+    .proof-bar-inner {
+      display: flex; justify-content: center;
+      gap: 0; flex-wrap: wrap;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .proof-bar-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 26px 40px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+    .proof-bar-item:last-child { border-right: none; }
+    .pb-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: rgba(155,15,15,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; flex-shrink: 0;
+    }
+    .pb-title { font-size: 0.88rem; font-weight: 700; color: var(--white); }
+    .pb-sub { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+    /* ─── SECTION WRAPPER ─────────────────────────────── */
+    .section { padding: 96px 0; }
+    .section.bg-light { background: var(--bg); }
+    .section.bg-dark { background: var(--ink); }
+    .section-head { margin-bottom: 56px; }
+    .section-head.center { text-align: center; }
+    .section-head.center .sub { margin-left: auto; margin-right: auto; }
+
+    /* ─── SERVICES ────────────────────────────────────── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+    .svc {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 36px 30px 32px;
+      transition: border-color 0.22s, box-shadow 0.22s, transform 0.22s;
+      cursor: default;
+    }
+    .svc:hover {
+      border-color: var(--orange);
+      box-shadow: 0 8px 40px rgba(155,15,15,0.1);
+      transform: translateY(-5px);
+    }
+    .svc-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: #fff0f0; font-size: 1.5rem;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 22px;
+    }
+    .svc h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 10px; }
+    .svc p { font-size: 0.875rem; color: var(--slate); line-height: 1.75; margin-bottom: 18px; }
+    .svc-chip {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
+      text-transform: uppercase; color: var(--orange);
+      background: #fff0f0; padding: 4px 12px; border-radius: 999px;
+    }
+
+    /* ─── WHY ─────────────────────────────────────────── */
+    .why-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .why-photo-wrap { position: relative; }
+    .why-photo {
+      width: 100%; aspect-ratio: 4/5;
+      object-fit: cover; border-radius: 20px; display: block;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.14);
+    }
+    .why-badge {
+      position: absolute; bottom: -18px; right: -18px;
+      background: var(--orange); color: var(--white);
+      padding: 20px 26px; border-radius: 16px;
+      box-shadow: 0 8px 36px rgba(155,15,15,0.45);
+      text-align: center;
+    }
+    .why-badge strong { display: block; font-size: 2rem; font-weight: 900; line-height: 1; }
+    .why-badge span { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.9; }
+    .why-list { display: flex; flex-direction: column; gap: 32px; margin-top: 40px; }
+    .why-row { display: flex; gap: 18px; }
+    .why-n {
+      width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+      background: var(--ink); color: var(--white);
+      font-size: 0.9rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .why-row h4 { font-size: 0.97rem; font-weight: 800; margin-bottom: 5px; }
+    .why-row p { font-size: 0.85rem; color: var(--slate); line-height: 1.7; }
+
+    /* ─── STEPS ───────────────────────────────────────── */
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2px; background: rgba(255,255,255,0.06);
+      border-radius: var(--r); overflow: hidden;
+    }
+    .step-card {
+      background: rgba(255,255,255,0.04);
+      padding: 40px 28px;
+      transition: background 0.2s;
+    }
+    .step-card:hover { background: rgba(255,255,255,0.07); }
+    .step-n {
+      font-size: 3rem; font-weight: 900;
+      color: rgba(155,15,15,0.25);
+      line-height: 1; margin-bottom: 20px;
+      font-variant-numeric: tabular-nums;
+    }
+    .step-card h4 { font-size: 0.97rem; font-weight: 800; color: var(--white); margin-bottom: 8px; }
+    .step-card p { font-size: 0.83rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+    /* ─── GALLERY ─────────────────────────────────────── */
+    .gallery-masonry {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 200px;
+      gap: 10px;
+    }
+    .g-item { overflow: hidden; border-radius: 10px; }
+    .g-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .g-item:hover img { transform: scale(1.06); }
+    .g-wide { grid-column: span 2; }
+    .g-tall { grid-row: span 2; }
+
+    /* ─── FOUNDER ─────────────────────────────────────── */
+    .founder-layout {
+      display: grid; grid-template-columns: 340px 1fr;
+      gap: 80px; align-items: center;
+    }
+    .founder-photo {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover;
+      border-radius: 20px; display: block;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.1);
+    }
+    .quote-mark {
+      font-size: 5rem; line-height: 0.6; color: var(--orange);
+      font-family: Georgia, serif; opacity: 0.5;
+      margin-bottom: 16px; display: block;
+    }
+    blockquote {
+      font-size: 1.25rem; font-style: italic;
+      line-height: 1.7; color: var(--ink-soft);
+      margin-bottom: 28px; font-weight: 500;
+    }
+    .founder-name { font-size: 1rem; font-weight: 800; }
+    .founder-role { font-size: 0.83rem; color: var(--slate); margin-top: 3px; }
+    .founder-btns { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
+    .btn-sm-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--orange); color: var(--white);
+      padding: 13px 24px; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 700; text-decoration: none;
+      transition: background 0.18s, transform 0.14s;
+    }
+    .btn-sm-primary:hover { background: var(--orange-h); transform: translateY(-1px); }
+    .btn-sm-wa {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green); color: var(--white);
+      padding: 13px 24px; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 700; text-decoration: none;
+      transition: background 0.18s, transform 0.14s;
+    }
+    .btn-sm-wa:hover { background: var(--green-h); transform: translateY(-1px); }
+
+    /* ─── CONTACT ─────────────────────────────────────── */
+    .contact-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 72px; align-items: start;
+    }
+    .contact-ctas { display: flex; flex-direction: column; gap: 14px; margin-top: 36px; }
+    .cta-block {
+      display: flex; align-items: center; gap: 18px;
+      padding: 22px 26px; border-radius: 12px;
+      text-decoration: none; font-weight: 700;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .cta-block:hover { transform: translateY(-3px); }
+    .cta-call { background: var(--orange); color: var(--white); box-shadow: 0 4px 24px var(--orange-glow); }
+    .cta-call:hover { box-shadow: 0 10px 36px rgba(155,15,15,0.45); }
+    .cta-wa { background: var(--green); color: var(--white); box-shadow: 0 4px 24px var(--green-glow); }
+    .cta-wa:hover { box-shadow: 0 10px 36px rgba(34,197,94,0.38); }
+    .cta-icon {
+      width: 46px; height: 46px; border-radius: 10px;
+      background: rgba(255,255,255,0.18);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; flex-shrink: 0;
+    }
+    .cta-label strong { display: block; font-size: 1rem; }
+    .cta-label span { font-size: 0.78rem; opacity: 0.82; }
+    .info-stack { display: flex; flex-direction: column; gap: 16px; }
+    .info-row {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 12px; padding: 22px;
+    }
+    .info-ico {
+      width: 42px; height: 42px; border-radius: 9px;
+      background: rgba(155,15,15,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .info-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.35); font-weight: 700; margin-bottom: 4px; }
+    .info-val { font-size: 0.93rem; font-weight: 600; color: var(--white); }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+    .footer {
+      background: #050a14;
+      padding: 36px 0;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .footer-inner img { height: 28px; opacity: 0.7; }
+    .footer-nav { display: flex; gap: 28px; flex-wrap: wrap; }
+    .footer-nav a { font-size: 0.8rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.18s; }
+    .footer-nav a:hover { color: rgba(255,255,255,0.8); }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+
+    /* ─── FLOATING BUTTONS ────────────────────────────── */
+    .fabs {
+      position: fixed; bottom: 24px; right: 22px;
+      display: flex; flex-direction: column-reverse; gap: 12px;
+      z-index: 500;
+    }
+    .fab {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.22);
+      transition: transform 0.18s, box-shadow 0.18s;
+      position: relative;
+    }
+    .fab:hover { transform: scale(1.12) translateY(-2px); }
+    .fab-wa-btn { background: var(--green); box-shadow: 0 4px 20px var(--green-glow); }
+    .fab-wa-btn:hover { box-shadow: 0 8px 32px rgba(34,197,94,0.45); }
+    .fab-call-btn { background: var(--orange); box-shadow: 0 4px 20px var(--orange-glow); }
+    .fab-call-btn:hover { box-shadow: 0 8px 32px rgba(155,15,15,0.45); }
+    .fab-tip {
+      position: absolute; right: 68px; top: 50%; transform: translateY(-50%);
+      background: var(--ink); color: var(--white);
+      font-size: 0.75rem; font-weight: 700; padding: 6px 14px;
+      border-radius: 7px; white-space: nowrap;
+      pointer-events: none; opacity: 0;
+      transition: opacity 0.18s;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+    .fab-tip::after {
+      content: ''; position: absolute; left: 100%; top: 50%; transform: translateY(-50%);
+      border: 5px solid transparent; border-left-color: var(--ink);
+    }
+    .fab:hover .fab-tip { opacity: 1; }
+
+    /* ─── SCROLL REVEAL ───────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 1000px) {
+      .why-layout { grid-template-columns: 1fr; gap: 48px; }
+      .why-photo-wrap { max-width: 480px; }
+      .why-badge { right: 0; }
+      .founder-layout { grid-template-columns: 1fr; gap: 40px; }
+      .founder-photo { max-height: 360px; width: auto; aspect-ratio: auto; }
+      .contact-layout { grid-template-columns: 1fr; gap: 44px; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .nav-links, .nav-call { display: none; }
+      .burger { display: flex; }
+      .gallery-masonry { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+    }
+    @media (max-width: 600px) {
+      .section { padding: 64px 0; }
+      .proof-bar-inner { flex-direction: column; }
+      .proof-bar-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); padding: 20px 24px; }
+      .proof-bar-item:last-child { border-bottom: none; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .hero-proof { gap: 22px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .steps-grid { grid-template-columns: 1fr; }
+      .gallery-masonry { grid-template-columns: 1fr 1fr; grid-auto-rows: 140px; }
+      .g-wide { grid-column: span 2; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EMERGENCY STRIP -->
+  <div class="emergency-strip">
+    <span class="blink">🔴</span>
+    <span>Pronto Intervento Attivo 24/7 —</span>
+    <a href="tel:+393922468568">Chiama ora: +39 392 246 8568</a>
+  </div>
+
+  <!-- NAV -->
+  <header>
+    <nav class="nav">
+      <div class="container nav-inner">
+        <a class="nav-logo" href="#top">
+          <img src="logos/Wordmark plus symbol.png" alt="Casa EJS" />
+        </a>
+        <ul class="nav-links">
+          <li><a href="#servizi">Servizi</a></li>
+          <li><a href="#perche-noi">Perché Noi</a></li>
+          <li><a href="#lavori">Lavori</a></li>
+          <li><a href="#contatti">Contatti</a></li>
+        </ul>
+        <a class="nav-call" href="tel:+393922468568">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Chiama Ora
+        </a>
+        <button class="burger" onclick="toggleDrawer()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="drawer" id="drawer">
+        <a href="#servizi" onclick="closeDrawer()">Servizi</a>
+        <a href="#perche-noi" onclick="closeDrawer()">Perché Noi</a>
+        <a href="#lavori" onclick="closeDrawer()">I Nostri Lavori</a>
+        <a href="#contatti" onclick="closeDrawer()">Contatti</a>
+        <a class="d-cta" href="tel:+393922468568">📞 Chiama Ora — +39 392 246 8568</a>
+        <a class="d-wa" href="https://wa.me/393922468568?text=Salve!%20Ho%20bisogno%20di%20assistenza.%20Potete%20aiutarmi?">💬 Scrivici su WhatsApp</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-photo"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-pill">
+          <span class="hero-dot"></span>
+          Disponibile ora · 24 ore su 24 · 365 giorni l'anno
+        </div>
+        <h1>
+          Il guasto non aspetta.<br/>
+          <em>Nemmeno noi.</em>
+        </h1>
+        <p class="hero-desc">
+          Perdita d'acqua, caldaia ferma, impianto in panne?<br/>
+          Tecnici certificati da te in <strong>meno di 120 minuti</strong> a Roma, Fregene e Fiumicino.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="tel:+393922468568">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            Chiama Ora
+          </a>
+          <a class="btn-wa" href="https://wa.me/393922468568?text=Salve!%20Ho%20bisogno%20di%20assistenza%20urgente.%20Potete%20venire?">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Scrivici su WhatsApp
+          </a>
+        </div>
+        <div class="hero-proof">
+          <div class="proof-item">
+            <span class="proof-num">&lt;<span>120</span>'</span>
+            <span class="proof-label">Tempo di intervento</span>
+          </div>
+          <div class="proof-item">
+            <span class="proof-num"><span>24</span>/7</span>
+            <span class="proof-label">Sempre disponibili</span>
+          </div>
+          <div class="proof-item">
+            <span class="proof-num"><span>0</span>€</span>
+            <span class="proof-label">Preventivo gratuito</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF BAR -->
+  <div class="proof-bar">
+    <div class="container">
+      <div class="proof-bar-inner">
+        <div class="proof-bar-item">
+          <div class="pb-icon">⚡</div>
+          <div>
+            <div class="pb-title">Intervento in 120 minuti</div>
+            <div class="pb-sub">Garantito su tutta l'area romana</div>
+          </div>
+        </div>
+        <div class="proof-bar-item">
+          <div class="pb-icon">🛡️</div>
+          <div>
+            <div class="pb-title">Tecnici certificati</div>
+            <div class="pb-sub">Abilitati per ogni tipo di impianto</div>
+          </div>
+        </div>
+        <div class="proof-bar-item">
+          <div class="pb-icon">💶</div>
+          <div>
+            <div class="pb-title">Prezzi trasparenti</div>
+            <div class="pb-sub">Preventivo prima di iniziare, sempre</div>
+          </div>
+        </div>
+        <div class="proof-bar-item">
+          <div class="pb-icon">📅</div>
+          <div>
+            <div class="pb-title">Festivi e weekend inclusi</div>
+            <div class="pb-sub">Nessun giorno escluso, nessuna eccezione</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section" id="servizi">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="label">Cosa Facciamo</span>
+        <h2 class="title">Tutto quello che serve.<br/>Un solo numero.</h2>
+        <p class="sub" style="margin:14px auto 0">Idraulica, riscaldamento, elettricità, ristrutturazioni. Un team completo per ogni emergenza domestica.</p>
+      </div>
+      <div class="services-grid">
+        <div class="svc reveal">
+          <div class="svc-icon">🔧</div>
+          <h3>Idraulica</h3>
+          <p>Perdite d'acqua, tubature rotte, scarichi intasati. Intervento d'emergenza con risposta garantita in 120 minuti, ogni ora del giorno.</p>
+          <span class="svc-chip">Pronto Intervento</span>
+        </div>
+        <div class="svc reveal">
+          <div class="svc-icon">🔥</div>
+          <h3>Riscaldamento</h3>
+          <p>Caldaie guaste, impianti di riscaldamento e climatizzazione. Manutenzione, riparazione e installazione con tecnici abilitati.</p>
+          <span class="svc-chip">Caldaie & Clima</span>
+        </div>
+        <div class="svc reveal">
+          <div class="svc-icon">⚡</div>
+          <h3>Impianti Elettrici</h3>
+          <p>Cortocircuiti, guasti, messa a norma. Diagnosi precisa e risoluzione sicura per impianti residenziali e commerciali.</p>
+          <span class="svc-chip">Residenziale & Commerciale</span>
+        </div>
+        <div class="svc reveal">
+          <div class="svc-icon">🏗️</div>
+          <h3>Edilizia e Impianti</h3>
+          <p>Ristrutturazioni complete, installazioni e grandi manutenzioni. Materiali certificati, lavoro a regola d'arte.</p>
+          <span class="svc-chip">Ristrutturazioni</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section bg-light" id="perche-noi">
+    <div class="container">
+      <div class="why-layout">
+        <div class="why-photo-wrap reveal">
+          <img class="why-photo" src="workexample 2026-04-13 at 16.00.36.jpeg" alt="Tecnico Casa EJS al lavoro" />
+          <div class="why-badge">
+            <strong>&lt;2h</strong>
+            <span>Da te in<br/>meno di 2 ore</span>
+          </div>
+        </div>
+        <div>
+          <span class="label">Perché Casa EJS</span>
+          <h2 class="title reveal">Interventi rapidi.<br/>Soluzioni affidabili.</h2>
+          <p class="sub reveal">Siamo nati per rispondere quando gli altri dormono. Professionalità, velocità e trasparenza non sono slogan — sono quello che trovi ogni volta che chiami.</p>
+          <div class="why-list">
+            <div class="why-row reveal">
+              <div class="why-n">01</div>
+              <div>
+                <h4>Conosciamo ogni angolo di Roma</h4>
+                <p>Anni di interventi a Roma, Fregene e Fiumicino. Conosciamo la rete idrica, gli impianti vecchi e nuovi, e arriviamo senza perderci.</p>
+              </div>
+            </div>
+            <div class="why-row reveal">
+              <div class="why-n">02</div>
+              <div>
+                <h4>Il tecnico parte subito, sempre</h4>
+                <p>Non ci sono orari di apertura. Notte, weekend, festivi: quando chiami, il tecnico più vicino parte verso di te entro minuti.</p>
+              </div>
+            </div>
+            <div class="why-row reveal">
+              <div class="why-n">03</div>
+              <div>
+                <h4>Prezzi chiari prima di iniziare</h4>
+                <p>Ricevi sempre un preventivo dettagliato prima che iniziamo. Zero costi nascosti, zero sorprese in fattura. Lo promettiamo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="section bg-dark">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="label" style="color:#c41212">Come Funziona</span>
+        <h2 class="title light">Dal problema alla soluzione<br/>in 4 passi</h2>
+        <p class="sub light" style="margin:14px auto 0">Semplice, veloce, senza stress. Tu ci chiami — pensiamo a tutto noi.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <div class="step-n">01</div>
+          <h4>Ci contatti</h4>
+          <p>Chiama o scrivi su WhatsApp. Risposta immediata, a qualsiasi ora, 365 giorni l'anno.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-n">02</div>
+          <h4>Descrivi il problema</h4>
+          <p>Il nostro team valuta la situazione e invia il tecnico più adatto nella tua zona.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-n">03</div>
+          <h4>Arrivo garantito</h4>
+          <p>Il tecnico è da te in meno di 120 minuti. Prima di iniziare, ti dà un preventivo gratuito.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-n">04</div>
+          <h4>Problema risolto</h4>
+          <p>Lavoro completato con materiali certificati. Garanzia sull'intervento inclusa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="lavori">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="label">I Nostri Lavori</span>
+        <h2 class="title">Qualità che si vede.</h2>
+        <p class="sub">Ogni intervento è eseguito con cura, rispetto per la tua casa e materiali di prima scelta.</p>
+      </div>
+      <div class="gallery-masonry">
+        <div class="g-item g-wide g-tall reveal">
+          <img src="workexample 2026-04-13 at 15.59.58 (1).jpeg" alt="Lavoro Casa EJS" loading="lazy" />
+        </div>
+        <div class="g-item reveal">
+          <img src="workexample 2026-04-13 at 16.05.35.jpeg" alt="Lavoro Casa EJS" loading="lazy" />
+        </div>
+        <div class="g-item reveal">
+          <img src="workexample 2026-04-13 at 16.05.44.jpeg" alt="Lavoro Casa EJS" loading="lazy" />
+        </div>
+        <div class="g-item reveal">
+          <img src="workexample 2026-04-13 at 16.06.06.jpeg" alt="Lavoro Casa EJS" loading="lazy" />
+        </div>
+        <div class="g-item reveal">
+          <img src="workexample 2026-04-13 at 16.06.21.jpeg" alt="Lavoro Casa EJS" loading="lazy" />
+        </div>
+        <div class="g-item g-wide reveal">
+          <img src="workexample 2026-04-13 at 16.08.13 (1).jpeg" alt="Lavoro Casa EJS" loading="lazy" />
+        </div>
+        <div class="g-item reveal">
+          <img src="workexample 2026-04-13 at 16.09.08 (1).jpeg" alt="Lavoro Casa EJS" loading="lazy" />
+        </div>
+        <div class="g-item reveal">
+          <img src="workexample 2026-04-13 at 16.12.55.jpeg" alt="Lavoro Casa EJS" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="founder-layout">
+        <div class="reveal">
+          <img class="founder-photo" src="ejscasafounder.png" alt="Fondatore Casa EJS" />
+        </div>
+        <div>
+          <span class="label">Chi Siamo</span>
+          <h2 class="title reveal" style="max-width:440px;margin-bottom:28px">Una promessa semplice.<br/>Mantenuta ogni giorno.</h2>
+          <span class="quote-mark reveal">&ldquo;</span>
+          <blockquote class="reveal">
+            La nostra missione è semplice: essere lì quando ne hai bisogno, risolvere il problema nel modo giusto, al primo tentativo. Anni di esperienza sul campo mi hanno insegnato che la vera differenza la fa chi arriva preparato — e non fa aspettare.
+          </blockquote>
+          <div class="reveal">
+            <div class="founder-name">Luigi — Fondatore, Casa EJS</div>
+            <div class="founder-role">Architetto con oltre 15 anni di esperienza · Roma, Fregene, Fiumicino</div>
+          </div>
+          <div class="founder-btns reveal">
+            <a class="btn-sm-primary" href="tel:+393922468568">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              Chiama Ora
+            </a>
+            <a class="btn-sm-wa" href="https://wa.me/393922468568?text=Salve!%20Vorrei%20un%20preventivo%20gratuito.">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Richiedi Preventivo
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section bg-dark" id="contatti">
+    <div class="container">
+      <div class="contact-layout">
+        <div>
+          <span class="label" style="color:#c41212">Contattaci</span>
+          <h2 class="title light reveal">Hai un problema<br/>adesso?</h2>
+          <p class="sub light reveal" style="margin-top:14px">Non aspettare che peggiori. Un messaggio o una chiamata è tutto ciò che serve per avere un tecnico qualificato da te entro due ore.</p>
+          <div class="contact-ctas reveal">
+            <a class="cta-block cta-call" href="tel:+393922468568">
+              <div class="cta-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div class="cta-label">
+                <strong>+39 392 246 8568</strong>
+                <span>Chiamata diretta — risposta immediata</span>
+              </div>
+            </a>
+            <a class="cta-block cta-wa" href="https://wa.me/393922468568?text=Salve!%20Ho%20bisogno%20di%20assistenza.%20Potete%20aiutarmi?">
+              <div class="cta-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              </div>
+              <div class="cta-label">
+                <strong>Scrivici su WhatsApp</strong>
+                <span>Risposta in pochi minuti</span>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="info-stack reveal">
+          <div class="info-row">
+            <div class="info-ico">📍</div>
+            <div>
+              <div class="info-tag">Sede Operativa</div>
+              <div class="info-val">Via delle Lucarie 83c, Roma</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-ico">🗺️</div>
+            <div>
+              <div class="info-tag">Zone di Intervento</div>
+              <div class="info-val">Roma · Fregene · Fiumicino</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-ico">🕐</div>
+            <div>
+              <div class="info-tag">Disponibilità</div>
+              <div class="info-val">24 ore su 24 · 7 giorni su 7</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-ico">📧</div>
+            <div>
+              <div class="info-tag">Email</div>
+              <div class="info-val"><a href="mailto:casa.ejs@gmail.com" style="color:inherit;text-decoration:none">casa.ejs@gmail.com</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <img src="logos/chromatic negativ.png" alt="Casa EJS" />
+      <nav class="footer-nav">
+        <a href="#servizi">Servizi</a>
+        <a href="#perche-noi">Chi Siamo</a>
+        <a href="#lavori">Lavori</a>
+        <a href="#contatti">Contatti</a>
+        <a href="mailto:casa.ejs@gmail.com">Email</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 Casa EJS. Tutti i diritti riservati.</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING BUTTONS -->
+  <div class="fabs">
+    <a class="fab fab-wa-btn" href="https://wa.me/393922468568?text=Salve!%20Ho%20bisogno%20di%20assistenza%20urgente.%20Potete%20venire?" aria-label="WhatsApp">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <span class="fab-tip">WhatsApp</span>
+    </a>
+    <a class="fab fab-call-btn" href="tel:+393922468568" aria-label="Chiama ora">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      <span class="fab-tip">Chiama ora</span>
+    </a>
+  </div>
+
+  <script>
+    // Mobile menu
+    function toggleDrawer() {
+      document.getElementById('drawer').classList.toggle('open');
+    }
+    function closeDrawer() {
+      document.getElementById('drawer').classList.remove('open');
+    }
+    window.addEventListener('scroll', closeDrawer);
+
+    // Scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i % 4) * 80 + 'ms';
+      io.observe(el);
+    });
+  </script>
+</body>
+</html>
